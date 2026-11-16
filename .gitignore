@@ -12,7 +12,7 @@ vendor/bundle/
 .env
 .dev.vars
 
-# --- The Files You Want to Ignore ("Trash") ---
+# --- The Files to Ignore ("Trash") ---
 tmp-sync-worker/
 supabase/
 AmmarKhan/
@@ -54,6 +54,7 @@ SEO-optimization.md
 # --- Article Staging ---
 _article_repos/
 _infolens/
+assets/infolens/
 
 # --- Upgrade Plans ---
 upgrade-plans/
