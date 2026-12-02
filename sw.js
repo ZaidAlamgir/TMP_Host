@@ -1,6 +1,6 @@
-const CORE_CACHE = 'tmp-core-v53';
-const ARTICLE_CACHE = 'tmp-articles-v53';
-const ASSET_CACHE = 'tmp-assets-v53';
+const CORE_CACHE = 'tmp-core-v54';
+const ARTICLE_CACHE = 'tmp-articles-v54';
+const ASSET_CACHE = 'tmp-assets-v54';
 const CORE_ASSETS = [
     '/offline.html',  
     'https://author.tmpnews.com/profile/tmpnews.webp',     
@@ -14,6 +14,7 @@ const CORE_ASSETS = [
     '/assets/style/login.css',
     '/assets/style/live.css',    
     '/assets/style/infolens.css',
+    '/assets/fonts/merriweather.woff2',
     '/assets/header-injector.js',
     '/assets/bottom-nav.js',
     '/assets/js/live.js',   
@@ -144,8 +145,11 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Live scripts, live styles & InfoLens assets: Network-First strategy
+    // Header, live scripts, live styles & InfoLens assets: Network-First strategy
     if (
+        url.pathname.includes('/assets/style/style.css') ||
+        url.pathname.includes('/assets/style/dark-mode.css') ||
+        url.pathname.includes('/assets/header-injector.js') ||
         url.pathname.includes('/assets/js/live.js') ||
         url.pathname.includes('/assets/bottom-nav.js') ||
         url.pathname.includes('/assets/style/live.css') ||
